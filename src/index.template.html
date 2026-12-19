@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EPC QR Generator</title>
+<title>Payment QR code</title>
 <style>
   :root {
     --bg: #f6f6f3; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
@@ -59,11 +59,47 @@
   .cam-msg { color: #ddd; font-size: 14px; text-align: center; max-width: 520px; }
   textarea.drag { outline: 2px dashed var(--accent); outline-offset: -2px; }
   #thumb { display: block; max-width: 100%; max-height: 160px; margin-top: 10px; border: 1px solid var(--border); border-radius: 6px; }
+
+:root{--page:#fff;--ink:#262624;--soft:#55534d;--rule:#d9d6d0;--panel:hsl(212 70% 96%);--panel-line:hsl(212 45% 83%);
+  --head:hsl(212 75% 24%);--brand:#003781;--on-brand:#fff;--box:#fff;--box-line:hsl(212 30% 76%);--track:rgba(29,29,27,.07);--pill:#fff}
+:root[data-theme=dark]{--page:#121211;--ink:#eeece8;--soft:#b3aea4;--rule:#38352f;--panel:hsl(212 30% 14%);--panel-line:hsl(212 30% 27%);
+  --head:hsl(212 75% 77%);--brand:#7cc6ea;--on-brand:#0d1c26;--box:#171614;--box-line:hsl(212 22% 32%);--track:rgba(255,255,255,.08);--pill:#34322f}
+body{background:var(--page);color:var(--ink);font:16px/1.5 "Nunito Sans","Segoe UI",system-ui,sans-serif}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:1180px;margin:0 auto;padding:10px 16px;border-bottom:1px solid var(--rule)}
+header.top .home{display:flex;color:var(--brand)}
+header.top .ttl{margin-right:auto}
+header.top h1{margin:0;font-size:19px;line-height:1.2;color:var(--head)}
+header.top .ttl p{margin:0;font-size:12.5px;color:var(--soft)}
+header.top #theme{margin:0;width:34px;height:34px;padding:0;border:0;border-radius:12px;background:var(--track);color:var(--ink);cursor:pointer}
+header.top nav{display:flex;gap:0;padding:3px;border-radius:12px;background:var(--track)}
+header.top nav button{border:0;border-radius:9px;background:none;box-shadow:none;color:var(--soft);padding:4px 14px;font-size:14px;transition:background .25s,color .25s}
+header.top nav button[aria-selected=true]{background:var(--pill);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+@media(max-width:700px){header.top nav{order:3;width:100%}header.top nav button{flex:1;padding:4px 6px}}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+.card{background:var(--panel);border:1px solid var(--panel-line);border-radius:12px;padding:18px}
+main .card h2{color:var(--head);font-size:16px;font-weight:700;text-transform:none;letter-spacing:0}
+
+:root{--bg:var(--page);--card:var(--box);--text:var(--ink);--muted:var(--soft);--border:var(--box-line);--accent:var(--brand);--input:var(--box);
+  --ok:#1d7a3a;--warn:#8a5700;--err:#b3261e}
+:root[data-theme=dark]{--ok:#5cc27a;--warn:#e0a640;--err:#ff7b72}
+.card{background:var(--panel);border-color:var(--panel-line)}
+main>.sub{margin:0 0 16px}
+button{border-radius:10px}
+button.primary{color:var(--on-brand);font-weight:700}
+textarea,input{border-radius:8px}
 </style>
 </head>
 <body>
+<header class="top"><a class="home" href="https://loevdahl.com/" title="loevdahl.com"><svg viewBox="0 0 64 64" width="30" height="30"><path d="M20 20H44L32 44Z" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="20" cy="20" r="7"/><circle cx="44" cy="20" r="7"/><circle cx="32" cy="44" r="7"/></g></svg></a><div class="ttl"><h1>Payment QR code</h1><p>For bank transfers</p></div><button id="theme" title="Light / dark">◐</button></header>
+<script>
+(() => { const r = document.documentElement, key = 'profile-theme';
+  let t = null; try { t = localStorage.getItem(key); } catch (e) {}
+  r.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.getElementById('theme').onclick = () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(key, r.dataset.theme); } catch (e) {} };
+})();
+</script>
 <main>
-  <h1>EPC QR Generator</h1>
   <p class="sub">Paste invoice payment text. Fields are filled automatically. Check them, then scan the code with your banking app. Nothing leaves this page.</p>
 
   <div class="grid">
