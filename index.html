@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Payment QR code</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxzdHlsZT4uYntmaWxsOiMxZjVmOGJ9LmZ7ZmlsbDojZmZmO3N0cm9rZTojZmZmfUBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6ZGFyayl7LmJ7ZmlsbDojN2ZiNmRkfS5me2ZpbGw6IzEwMjAyYjtzdHJva2U6IzEwMjAyYn19PC9zdHlsZT4KPHJlY3QgY2xhc3M9ImIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0Ii8+CjxnIGNsYXNzPSJmIiBzdHJva2Utd2lkdGg9IjUiPjxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iNDQiIHkyPSIyMCIvPjxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iMzIiIHkyPSI0NCIvPjxsaW5lIHgxPSI0NCIgeTE9IjIwIiB4Mj0iMzIiIHkyPSI0NCIvPjwvZz4KPGcgY2xhc3M9ImYiIHN0cm9rZS13aWR0aD0iMCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iNyIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMjAiIHI9IjciLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ0IiByPSI3Ii8+PC9nPgo8L3N2Zz4K">
 <style>
   :root {
     --bg: #f6f6f3; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
@@ -47,8 +48,8 @@
     border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--muted); padding: 20px; }
   .summary { margin-top: 12px; font-size: 14px; text-align: left; }
   .summary div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding: 4px 0; }
-  .summary span:first-child { color: var(--muted); }
-  .summary span:last-child { text-align: right; word-break: break-all; }
+  .summary div>span:first-child { color: var(--muted); }
+  .summary div>span:last-child { text-align: right; word-break: break-all; }
   .amount-big { font-size: 26px; font-weight: 700; margin-top: 10px; }
   details { margin-top: 12px; text-align: left; font-size: 12px; color: var(--muted); }
   pre { white-space: pre-wrap; word-break: break-all; background: var(--input); padding: 8px; border-radius: 6px; }
@@ -87,12 +88,57 @@ main>.sub{margin:0 0 16px}
 button{border-radius:10px}
 button.primary{color:var(--on-brand);font-weight:700}
 textarea,input{border-radius:8px}
+
+/* language switch, button icons, header as wide as the cards */
+html[lang=en] [lang=de],html[lang=de] body [lang=en]{display:none!important}
+header.top{width:calc(100% - 32px);max-width:1148px;padding:10px 0}
+header.top .ttl{flex:1;min-width:0}
+header.top .seg{display:flex;padding:3px;border-radius:12px;background:var(--track)}
+header.top .seg button{border:0;border-radius:9px;background:none;box-shadow:none;color:var(--soft);height:28px;min-width:38px;padding:0 9px;font:500 13px/1 inherit;cursor:pointer}
+header.top .seg button[aria-pressed=true]{background:var(--pill);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:7px}
+.grid{align-items:stretch}
+.grid>.card:first-child{display:flex;flex-direction:column}
+#src{flex:1 0 150px;min-height:150px}
+@media(min-width:681px){#src{resize:none}}
+
+/* glass */
+.card{background:linear-gradient(155deg,hsl(212 90% 98%/.92),hsl(212 72% 93%/.72));border:1px solid hsl(212 50% 80%/.75);border-radius:18px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.55),0 12px 30px hsl(212 60% 30%/.13),0 2px 6px hsl(212 60% 30%/.07);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.btn,main button,#camOverlay button,header.top #theme{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.6));border:1px solid hsl(212 40% 76%/.8);border-radius:12px;
+  box-shadow:inset 0 1px 0 #fff,0 3px 9px hsl(212 60% 30%/.13);transition:transform .18s,box-shadow .18s}
+.btn.primary,main button.primary,#camOverlay button.primary{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 55%),var(--brand);border-color:var(--brand);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 14px hsl(212 70% 30%/.28)}
+.btn:not(:disabled):hover,main button:not(:disabled):hover,header.top #theme:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px hsl(212 70% 35%/.24)}
+:root[data-theme=dark] .card{background:linear-gradient(155deg,hsl(212 34% 19%/.92),hsl(212 30% 12%/.8));border-color:hsl(212 32% 34%/.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.45)}
+:root[data-theme=dark] .btn:not(.primary),:root[data-theme=dark] main button:not(.primary),:root[data-theme=dark] #camOverlay button:not(.primary),:root[data-theme=dark] header.top #theme{
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 9px rgba(0,0,0,.35);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn,main button,header.top #theme{transition:none}.btn:hover,main button:hover{transform:none!important}}
+@media print{.card{box-shadow:none;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:420px){header.top{column-gap:8px}header.top h1{font-size:16.5px;white-space:nowrap}}
+@media(max-width:359px){header.top{column-gap:6px}header.top .home svg{width:26px;height:26px}header.top h1{font-size:14.5px}header.top .ttl p{font-size:11.5px}header.top .seg button{min-width:30px;padding:0 6px}header.top #theme{width:30px;height:30px}header.top nav button{font-size:12.5px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="home" href="https://loevdahl.com/" title="loevdahl.com"><svg viewBox="0 0 64 64" width="30" height="30"><path d="M20 20H44L32 44Z" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="20" cy="20" r="7"/><circle cx="44" cy="20" r="7"/><circle cx="32" cy="44" r="7"/></g></svg></a><div class="ttl"><h1>Payment QR code</h1><p>For bank transfers</p></div><button id="theme" title="Light / dark">◐</button></header>
+<header class="top"><a class="home" href="https://loevdahl.com/" title="loevdahl.com"><svg viewBox="0 0 64 64" width="30" height="30"><path d="M20 20H44L32 44Z" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="20" cy="20" r="7"/><circle cx="44" cy="20" r="7"/><circle cx="32" cy="44" r="7"/></g></svg></a><div class="ttl"><h1><span lang="en">Payment QR code</span><span lang="de">Zahlungs-QR-Code</span></h1><p><span lang="en">For bank transfers</span><span lang="de">Für Überweisungen</span></p></div><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></div><button id="theme" data-en="Light / dark" data-de="Hell / dunkel">◐</button></header>
 <script>
-(() => { const r = document.documentElement, key = 'profile-theme';
+(() => { const EN_TITLE = 'Payment QR code', DE_TITLE = 'Zahlungs-QR-Code';
+  const root = document.documentElement;
+  function setLang(l) { root.lang = l;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelectorAll('[data-en]').forEach(e => { const v = e.dataset[l];
+      if (e.tagName === 'OPTION') e.textContent = v; else if (e.placeholder !== undefined && e.tagName !== 'BUTTON') e.placeholder = v; else e.title = v; });
+    document.title = l === 'de' ? DE_TITLE : EN_TITLE; }
+  let l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('profile-lang'); } catch (e) {}
+  l = l || (navigator.language || '').slice(0, 2).toLowerCase();
+  setLang(l === 'de' ? 'de' : 'en');
+  document.addEventListener('DOMContentLoaded', () => setLang(root.lang));   // fields below this script
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { setLang(b.dataset.lang);
+    try { localStorage.setItem('profile-lang', b.dataset.lang); } catch (e) {} });
+  const r = document.documentElement, key = 'profile-theme';
   let t = null; try { t = localStorage.getItem(key); } catch (e) {}
   r.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.getElementById('theme').onclick = () => { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -100,27 +146,27 @@ textarea,input{border-radius:8px}
 })();
 </script>
 <main>
-  <p class="sub">Paste invoice payment text. Fields are filled automatically. Check them, then scan the code with your banking app. Nothing leaves this page.</p>
+  <p class="sub"><span lang="en">Paste invoice payment text. Fields are filled automatically. Check them, then scan the code with your banking app. Nothing leaves this page.</span><span lang="de">Zahlungstext der Rechnung einfügen. Die Felder werden automatisch ausgefüllt. Prüfen, dann den Code mit der Banking-App scannen. Nichts verlässt diese Seite.</span></p>
 
   <div class="grid">
     <section class="card">
-      <h2>1 · Paste</h2>
-      <textarea id="src" placeholder="e.g.&#10;Bitte überweisen Sie den Rechnungsbetrag von 49,90 EUR unter Angabe der Rechnungsnummer RE-2026-0001 …&#10;Zahlungsempfänger: …&#10;IBAN: DE.. …"></textarea>
+      <h2><span lang="en">1 · Paste</span><span lang="de">1 · Einfügen</span></h2>
+      <textarea id="src" placeholder="e.g.&#10;Bitte überweisen Sie den Rechnungsbetrag von 49,90 EUR unter Angabe der Rechnungsnummer RE-2026-0001 …&#10;Zahlungsempfänger: …&#10;IBAN: DE.. …" data-en="e.g.&#10;Bitte überweisen Sie den Rechnungsbetrag von 49,90 EUR unter Angabe der Rechnungsnummer RE-2026-0001 …&#10;Zahlungsempfänger: …&#10;IBAN: DE.. …" data-de="z. B.&#10;Bitte überweisen Sie den Rechnungsbetrag von 49,90 EUR unter Angabe der Rechnungsnummer RE-2026-0001 …&#10;Zahlungsempfänger: …&#10;IBAN: DE.. …"></textarea>
       <div class="row">
-        <button id="pasteBtn">Paste from clipboard</button>
-        <button id="imgBtn">Choose image or PDF…</button>
-        <button id="camBtn">Use camera</button>
-        <button id="clearBtn">Clear all</button>
+        <button id="pasteBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H5v16h14V5h-3"/></svg><span lang="en">Paste from clipboard</span><span lang="de">Aus Zwischenablage</span></button>
+        <button id="imgBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 19 6-6 4 4 3-3 4 4"/></svg><span lang="en">Choose image or PDF…</span><span lang="de">Bild oder PDF wählen…</span></button>
+        <button id="camBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span lang="en">Use camera</span><span lang="de">Kamera</span></button>
+        <button id="clearBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg><span lang="en">Clear all</span><span lang="de">Alles löschen</span></button>
       </div>
       <input type="file" id="file" accept="image/*,application/pdf,.pdf" hidden>
       <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-      <div class="hint" id="imgStatus">Text, screenshot or photo: paste with Ctrl+V or drop it on the box.</div>
+      <div class="hint" id="imgStatus"><span lang="en">Text, screenshot or photo: paste with Ctrl+V or drop it on the box.</span><span lang="de">Text, Screenshot oder Foto: mit Strg+V einfügen oder auf das Feld ziehen.</span></div>
       <img id="thumb" alt="" hidden>
     </section>
 
     <section class="card">
-      <h2>2 · Check fields</h2>
-      <label for="name">Payee (Empfänger) <span class="count" id="nameCount"></span></label>
+      <h2><span lang="en">2 · Check fields</span><span lang="de">2 · Felder prüfen</span></h2>
+      <label for="name"><span lang="en">Payee</span><span lang="de">Empfänger</span> <span class="count" id="nameCount"></span></label>
       <input id="name" maxlength="70" autocomplete="off">
       <div class="hint" id="nameHint"></div>
       <div id="nameAlt"></div>
@@ -131,28 +177,28 @@ textarea,input{border-radius:8px}
       <div id="ibanAlt"></div>
 
 
-      <label for="amount">Amount (EUR)</label>
+      <label for="amount"><span lang="en">Amount (EUR)</span><span lang="de">Betrag (EUR)</span></label>
       <input id="amount" inputmode="decimal" autocomplete="off">
       <div class="hint" id="amountHint"></div>
       <div id="amountAlt"></div>
 
-      <label for="ref">Reference (Verwendungszweck) <span class="count" id="refCount"></span></label>
+      <label for="ref"><span lang="en">Reference</span><span lang="de">Verwendungszweck</span> <span class="count" id="refCount"></span></label>
       <input id="ref" maxlength="140" autocomplete="off">
       <div class="hint" id="refHint"></div>
     </section>
 
     <section class="card qr-card">
-      <h2>3 · Scan</h2>
+      <h2><span lang="en">3 · Scan</span><span lang="de">3 · Scannen</span></h2>
       <canvas id="qr" hidden></canvas>
-      <div class="qr-empty" id="qrEmpty">Fill in payee, IBAN and amount to generate the code.</div>
+      <div class="qr-empty" id="qrEmpty"><span lang="en">Fill in payee, IBAN and amount to generate the code.</span><span lang="de">Empfänger, IBAN und Betrag ausfüllen, dann erscheint der Code.</span></div>
       <div class="amount-big" id="sumAmount"></div>
       <div class="summary" id="summary"></div>
       <div class="row" style="justify-content:center">
-        <button class="primary" id="dlBtn" disabled>Download PNG</button>
-        <button id="copyBtn" disabled>Copy IBAN</button>
+        <button class="primary" id="dlBtn" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/></svg><span lang="en">Download PNG</span><span lang="de">PNG speichern</span></button>
+        <button id="copyBtn" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V4H4v11h5"/></svg><span lang="en">Copy IBAN</span><span lang="de">IBAN kopieren</span></button>
       </div>
       <details>
-        <summary>EPC payload</summary>
+        <summary><span lang="en">EPC payload</span><span lang="de">EPC-Daten</span></summary>
         <pre id="payload"></pre>
       </details>
     </section>
@@ -161,10 +207,10 @@ textarea,input{border-radius:8px}
 
 <div id="camOverlay" hidden>
   <video id="camVideo" playsinline muted></video>
-  <div class="cam-msg" id="camMsg">Hold the invoice in view. A GiroCode is read automatically, or press Capture to read the text.</div>
+  <div class="cam-msg" id="camMsg"><span lang="en">Hold the invoice in view. A GiroCode is read automatically, or press Capture to read the text.</span><span lang="de">Rechnung vor die Kamera halten. Ein GiroCode wird automatisch gelesen, sonst „Aufnehmen“ drücken, um den Text zu lesen.</span></div>
   <div class="row" style="justify-content:center">
-    <button class="primary" id="camShot">Capture</button>
-    <button id="camCancel">Cancel</button>
+    <button class="primary" id="camShot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span lang="en">Capture</span><span lang="de">Aufnehmen</span></button>
+    <button id="camCancel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span lang="en">Cancel</span><span lang="de">Abbrechen</span></button>
   </div>
 </div>
 
@@ -387,7 +433,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   // ---------- validation + payload ----------
   const enc = new TextEncoder();
-  function hint(id, msg, cls) { const h = $(id); h.textContent = msg; h.className = 'hint' + (cls ? ' ' + cls : ''); }
+  function put(el, en, de) {
+    el.textContent = '';
+    if (!en) return;
+    for (const [l, t] of [['en', en], ['de', de]]) { const s = document.createElement('span'); s.lang = l; s.textContent = t; el.append(s); }
+  }
+  function hint(id, msg, cls) { const h = $(id); h._msg = msg || null; put(h, ...(msg || [])); h.className = 'hint' + (cls ? ' ' + cls : ''); }
 
   function build() {
     const name = F.name.value.trim();
@@ -399,32 +450,32 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     $('nameCount').textContent = name.length + '/70';
     $('refCount').textContent = ref.length + '/140';
 
-    if (!name) { hint('nameHint', 'Required', 'warn'); ok = false; } else hint('nameHint', '');
+    if (!name) { hint('nameHint', ['Required', 'Pflichtfeld'], 'warn'); ok = false; } else hint('nameHint', null);
 
-    if (!iban) { hint('ibanHint', 'Required', 'warn'); ok = false; }
-    else if (ibanValid(iban)) hint('ibanHint', '✓ Checksum valid', 'ok');
-    else { hint('ibanHint', '✗ Invalid IBAN (checksum or length)', 'err'); ok = false; }
+    if (!iban) { hint('ibanHint', ['Required', 'Pflichtfeld'], 'warn'); ok = false; }
+    else if (ibanValid(iban)) hint('ibanHint', ['✓ Checksum valid', '✓ Prüfziffer stimmt'], 'ok');
+    else { hint('ibanHint', ['✗ Invalid IBAN (checksum or length)', '✗ Ungültige IBAN (Prüfziffer oder Länge)'], 'err'); ok = false; }
 
-    if (amt === null) { hint('amountHint', 'Required', 'warn'); ok = false; }
-    else if (amt < 0.01 || amt > 999999999.99) { hint('amountHint', '✗ Must be 0,01 – 999.999.999,99', 'err'); ok = false; }
-    else if (amt > AMOUNT_WARN) hint('amountHint', '⚠ Over ' + AMOUNT_WARN + ' €: unusually high, please check the amount', 'warn');
-    else hint('amountHint', '');
+    if (amt === null) { hint('amountHint', ['Required', 'Pflichtfeld'], 'warn'); ok = false; }
+    else if (amt < 0.01 || amt > 999999999.99) { hint('amountHint', ['✗ Must be 0,01 – 999.999.999,99', '✗ Erlaubt: 0,01 – 999.999.999,99'], 'err'); ok = false; }
+    else if (amt > AMOUNT_WARN) hint('amountHint', ['⚠ Over ' + AMOUNT_WARN + ' €: unusually high, please check the amount', '⚠ Über ' + AMOUNT_WARN + ' €: ungewöhnlich hoch, bitte den Betrag prüfen'], 'warn');
+    else hint('amountHint', null);
 
-    if (!ref) hint('refHint', 'Empty: the payee may not be able to match your payment', 'warn');
-    else hint('refHint', '');
+    if (!ref) hint('refHint', ['Empty: the payee may not be able to match your payment', 'Leer: der Empfänger kann die Zahlung eventuell nicht zuordnen'], 'warn');
+    else hint('refHint', null);
 
     for (const k of guessed) {
       const h = $(k + 'Hint');
       if (F[k].value.trim() && !h.classList.contains('err')) {
-        h.textContent = '⚠ Guessed from content, please check' + (h.textContent ? ' · ' + h.textContent : '');
-        h.className = 'hint warn';
+        const m = h._msg;
+        hint(k + 'Hint', ['⚠ Guessed from content, please check' + (m ? ' · ' + m[0] : ''), '⚠ Aus dem Inhalt geraten, bitte prüfen' + (m ? ' · ' + m[1] : '')], 'warn');
       }
     }
 
     if (!ok) return null;
     const lines = ['BCD', '002', '1', 'SCT', '', name, iban, 'EUR' + amt.toFixed(2), '', '', ref];
     const payload = lines.join('\n').replace(/\n+$/, '');
-    if (enc.encode(payload).length > 331) { hint('refHint', '✗ Payload too long (max 331 bytes)', 'err'); return null; }
+    if (enc.encode(payload).length > 331) { hint('refHint', ['✗ Payload too long (max 331 bytes)', '✗ Daten zu lang (max. 331 Byte)'], 'err'); return null; }
     return { payload, name, iban, amt, ref };
   }
 
@@ -454,11 +505,11 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
 
     $('sumAmount').textContent = current.amt.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-    const rows = [['Payee', current.name], ['IBAN', fmtIban(current.iban)]];
-    if (current.ref) rows.push(['Reference', current.ref]);
+    const rows = [[['Payee', 'Empfänger'], current.name], [['IBAN', 'IBAN'], fmtIban(current.iban)]];
+    if (current.ref) rows.push([['Reference', 'Verwendungszweck'], current.ref]);
     for (const [k, v] of rows) {
       const d = document.createElement('div');
-      const a = document.createElement('span'); a.textContent = k;
+      const a = document.createElement('span'); put(a, ...k);
       const b = document.createElement('span'); b.textContent = v;
       d.append(a, b); $('summary').append(d);
     }
@@ -477,7 +528,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   function showChoices(id, label, items) {
     const box = $(id); box.textContent = '';
     if (!items.length) return;
-    const lbl = document.createElement('div'); lbl.className = 'hint'; lbl.textContent = label;
+    const lbl = document.createElement('div'); lbl.className = 'hint'; put(lbl, ...label);
     box.append(lbl);
     for (const it of items) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = it.text;
@@ -487,14 +538,14 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
   function showAllChoices(p) {
     const set = (k, v) => { F[k].value = v; guessed.delete(k); };
-    showChoices('ibanAlt', 'Other IBAN on this invoice:', p.alts.map(a => ({
+    showChoices('ibanAlt', ['Other IBAN on this invoice:', 'Weitere IBAN auf dieser Rechnung:'], p.alts.map(a => ({
       text: fmtIban(a.iban),
       apply: () => set('iban', fmtIban(a.iban)) })));
-    showChoices('amountAlt', 'Other amounts on this invoice:', p.amounts.map(v => {
+    showChoices('amountAlt', ['Other amounts on this invoice:', 'Weitere Beträge auf dieser Rechnung:'], p.amounts.map(v => {
       const t = v.toFixed(2).replace('.', ',');
       return { text: t + ' €', apply: () => set('amount', t) };
     }));
-    showChoices('nameAlt', 'Other possible payees:', p.names.map(n => ({ text: n, apply: () => set('name', n) })));
+    showChoices('nameAlt', ['Other possible payees:', 'Weitere mögliche Empfänger:'], p.names.map(n => ({ text: n, apply: () => set('name', n) })));
   }
   $('src').addEventListener('input', fill);
   for (const k in F) F[k].addEventListener('input', () => { guessed.delete(k); render(); });
@@ -514,8 +565,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
     return Tesseract.createWorker(['deu', 'eng'], 1, {
       logger: m => status(m.status === 'recognizing text'
-        ? 'Reading text… ' + Math.round(m.progress * 100) + '%'
-        : (m.status.charAt(0).toUpperCase() + m.status.slice(1)) + '…'),
+        ? ['Reading text… ' + Math.round(m.progress * 100) + '%', 'Text wird gelesen… ' + Math.round(m.progress * 100) + '%']
+        : ['Loading text recognition…', 'Texterkennung wird geladen…']),
     });
   })().catch(e => { workerP = null; throw e; }));
 
@@ -574,7 +625,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   async function handleImage(blob) {
     try {
       $('thumb').src = URL.createObjectURL(blob); $('thumb').hidden = false;
-      status('Loading image…');
+      status(['Loading image…', 'Bild wird geladen…']);
       const bmp = await createImageBitmap(blob);
       // Phone photos are 12 MP+: scanning or OCR-ing them at full size freezes the page. Cap the long edge.
       const scaled = (max, up) => {
@@ -591,14 +642,14 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
       // 1. The invoice may already carry a GiroCode/EPC QR: exact data, no OCR errors.
       try {
-        status('Looking for a QR code…');
+        status(['Looking for a QR code…', 'QR-Code wird gesucht…']);
         await needJsQR();
         await paint();
         const c = scaled(1600), ctx = c.getContext('2d', { willReadFrequently: true });
         const q = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
         if (q && /^BCD\r?\n/.test(q.data)) {
           fillFromEpc(q.data);
-          status('✓ Read the existing EPC QR code in the image (exact data)', 'ok');
+          status(['✓ Read the existing EPC QR code in the image (exact data)', '✓ Vorhandenen EPC-QR-Code im Bild gelesen (exakte Daten)'], 'ok');
           return;
         }
       } catch (e) { /* no QR lib or no code: fall through to OCR */ }
@@ -610,17 +661,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       const receipt = longEdge / Math.min(bmp.width, bmp.height) > 1.7;
       const src = scaled(receipt ? Math.min(2900, longEdge * 3) : (longEdge < 1600 ? longEdge * 2 : 2400), true);
       if (receipt) stretchGrey(src);
-      status('Loading text recognition (first time downloads ~10 MB)…');
+      status(['Loading text recognition (first time downloads ~10 MB)…', 'Texterkennung wird geladen (beim ersten Mal ca. 10 MB)…']);
       await paint();
       const worker = await getWorker();
       await worker.setParameters({ tessedit_pageseg_mode: receipt ? '6' : '3' });
       const { data } = await worker.recognize(src);
       addText(cleanOcr(data.text.trim()));
       fill();
-      status(current ? '✓ Text read from image. OCR can misread, so check payee, amount and reference'
-                     : '⚠ Text read, but some fields are missing. Fill them in or try a sharper image', current ? 'ok' : 'warn');
+      status(current ? ['✓ Text read from image. OCR can misread, so check payee, amount and reference', '✓ Text aus dem Bild gelesen. Die Erkennung kann sich verlesen: Empfänger, Betrag und Verwendungszweck prüfen']
+                     : ['⚠ Text read, but some fields are missing. Fill them in or try a sharper image', '⚠ Text gelesen, aber Felder fehlen. Ergänzen oder ein schärferes Bild nehmen'], current ? 'ok' : 'warn');
     } catch (e) {
-      status('✗ ' + e.message, 'err');
+      status(['✗ ' + e.message, '✗ ' + e.message], 'err');
     }
   }
 
@@ -632,9 +683,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
   async function handlePdf(file) {
     try {
-      status('Loading PDF reader…');
+      status(['Loading PDF reader…', 'PDF-Leser wird geladen…']);
       await needPdfJs();
-      status('Reading PDF…');
+      status(['Reading PDF…', 'PDF wird gelesen…']);
       const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
       const pages = Math.min(pdf.numPages, 5);
       let text = '';
@@ -652,13 +703,13 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         $('thumb').hidden = true;
         addText(text.trim());
         fill();
-        status(current ? '✓ Text read from PDF. Check payee, amount and reference'
-                       : '⚠ PDF text read, but some fields are missing. Fill them in or add another page or image', current ? 'ok' : 'warn');
+        status(current ? ['✓ Text read from PDF. Check payee, amount and reference', '✓ Text aus dem PDF gelesen. Empfänger, Betrag und Verwendungszweck prüfen']
+                       : ['⚠ PDF text read, but some fields are missing. Fill them in or add another page or image', '⚠ PDF-Text gelesen, aber Felder fehlen. Ergänzen oder eine weitere Seite oder ein Bild hinzufügen'], current ? 'ok' : 'warn');
         return;
       }
       // scanned PDF: no text layer, so render each page to an image and run it through the image path (QR, then OCR)
       for (let n = 1; n <= pages; n++) {
-        status('Scanned PDF: rendering page ' + n + ' of ' + pages + '…');
+        status(['Scanned PDF: rendering page ' + n + ' of ' + pages + '…', 'Gescanntes PDF: Seite ' + n + ' von ' + pages + ' wird aufbereitet…']);
         const page = await pdf.getPage(n);
         const v1 = page.getViewport({ scale: 1 });
         const viewport = page.getViewport({ scale: 2400 / Math.max(v1.width, v1.height) });
@@ -668,7 +719,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         await handleImage(await new Promise(r => c.toBlob(r, 'image/png')));
       }
     } catch (e) {
-      status('✗ Could not read the PDF: ' + e.message, 'err');
+      status(['✗ Could not read the PDF: ' + e.message, '✗ PDF nicht lesbar: ' + e.message], 'err');
     }
   }
   const handleFile = f => isPdf(f) ? handlePdf(f) : handleImage(f);
@@ -709,7 +760,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     try {
       camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } });
     } catch (e) {
-      status('Camera not available (' + e.name + '): choose an image instead.', 'warn');
+      status(['Camera not available (' + e.name + '): choose an image instead.', 'Kamera nicht verfügbar (' + e.name + '): bitte ein Bild wählen.'], 'warn');
       return $('cam').click();
     }
     const v = $('camVideo');
@@ -723,10 +774,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         if (q && /^BCD\r?\n/.test(q.data)) {
           closeCam();
           fillFromEpc(q.data);
-          status('✓ Read the GiroCode from the camera (exact data)', 'ok');
+          status(['✓ Read the GiroCode from the camera (exact data)', '✓ GiroCode mit der Kamera gelesen (exakte Daten)'], 'ok');
         }
       }, 300);
-    }).catch(() => { $('camMsg').textContent = 'QR reader could not load (offline?). Press Capture to read the text.'; });
+    }).catch(() => { put($('camMsg'), 'QR reader could not load (offline?). Press Capture to read the text.', 'QR-Leser nicht geladen (offline?). „Aufnehmen“ drücken, um den Text zu lesen.'); });
   }
   $('camBtn').addEventListener('click', () => (touch || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) ? $('cam').click() : openCam());
   $('cam').addEventListener('change', e => { if (e.target.files[0]) handleImage(e.target.files[0]); e.target.value = ''; });
@@ -749,9 +800,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       }
       addText(await navigator.clipboard.readText()); fill();
     }
-    catch { $('src').focus(); status('Clipboard access blocked: click the box and press Ctrl+V instead.', 'warn'); }
+    catch { $('src').focus(); status(['Clipboard access blocked: click the box and press Ctrl+V instead.', 'Kein Zugriff auf die Zwischenablage: ins Feld klicken und Strg+V drücken.'], 'warn'); }
   });
-  $('clearBtn').addEventListener('click', () => { $('src').value = ''; for (const k in F) F[k].value = ''; guessed = new Set(); $('thumb').hidden = true; showAllChoices({ alts: [], amounts: [], names: [] }); status('Text, screenshot or photo: paste with Ctrl+V or drop it on the box.'); render(); $('src').focus(); });
+  $('clearBtn').addEventListener('click', () => { $('src').value = ''; for (const k in F) F[k].value = ''; guessed = new Set(); $('thumb').hidden = true; showAllChoices({ alts: [], amounts: [], names: [] }); status(['Text, screenshot or photo: paste with Ctrl+V or drop it on the box.', 'Text, Screenshot oder Foto: mit Strg+V einfügen oder auf das Feld ziehen.']); render(); $('src').focus(); });
   $('copyBtn').addEventListener('click', () => current && navigator.clipboard.writeText(current.iban));
   $('dlBtn').addEventListener('click', () => {
     if (!current) return;
